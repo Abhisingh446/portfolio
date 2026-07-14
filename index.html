@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhi Singh — Portfolio</title>
+<style>
+  :root{
+    --paper:#F1F3F1;
+    --paper-2:#E7EAE6;
+    --ink:#1B2430;
+    --ink-soft:#4B5563;
+    --tool-green:#1F7A5C;
+    --tool-green-deep:#155E45;
+    --amber:#D98E2E;
+    --line:#CBD2CC;
+    --card:#FBFCFB;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+    --display: 'Space Grotesk', 'Segoe UI', sans-serif;
+    --body: 'Inter', 'Segoe UI', sans-serif;
+  }
+  @font-face{font-family:'Space Grotesk';src:local('Space Grotesk');}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .fade-up{animation:fadeUp .7s ease both;}
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  a{color:inherit;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 28px;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(241,243,241,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:960px; margin:0 auto; padding:16px 28px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .logo{
+    font-family:var(--mono); font-size:14px; letter-spacing:0.5px;
+    font-weight:700;
+  }
+  .logo span{color:var(--tool-green);}
+  .navlinks{display:flex; gap:22px; font-family:var(--mono); font-size:12.5px;}
+  .navlinks a{text-decoration:none; color:var(--ink-soft); border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .2s, color .2s;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--ink); border-color:var(--tool-green); outline:none;}
+
+  /* ===== HERO ===== */
+  header.hero{padding:76px 0 40px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; color:var(--tool-green-deep);
+    letter-spacing:1.5px; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:8px; height:8px; background:var(--tool-green); display:inline-block; border-radius:1px;}
+  h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(34px, 6vw, 56px); line-height:1.05; margin:0 0 20px; letter-spacing:-0.5px;
+  }
+  h1 em{color:var(--tool-green-deep); font-style:normal; border-bottom:3px solid var(--amber);}
+  .lede{font-size:18px; color:var(--ink-soft); max-width:560px; margin:0 0 34px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:12px 20px;
+    border-radius:2px; text-decoration:none; display:inline-block;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper); border:1px solid var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:3px 3px 0 var(--tool-green);}
+  .btn-ghost{border:1px solid var(--ink); color:var(--ink);}
+  .btn-ghost:hover{transform:translateY(-2px); box-shadow:3px 3px 0 var(--amber);}
+
+  /* ===== TOOLBAR (signature element) ===== */
+  .toolbar-section{padding:20px 0 70px;}
+  .toolbar-label{font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-bottom:12px; letter-spacing:0.5px;}
+  .dock{
+    display:flex; gap:6px; background:var(--card); border:1px solid var(--line);
+    border-radius:10px; padding:8px; overflow-x:auto;
+  }
+  .tool-tab{
+    flex:1 1 0; min-width:104px;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    padding:14px 10px; border-radius:7px; cursor:pointer; border:none;
+    background:transparent; font-family:var(--body); color:var(--ink-soft);
+    transition:background .18s ease, color .18s ease;
+  }
+  .tool-tab svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.6;}
+  .tool-tab span{font-size:12px; font-weight:600;}
+  .tool-tab:hover{background:var(--paper-2); color:var(--ink);}
+  .tool-tab.active{background:var(--tool-green); color:#fff;}
+  .tool-tab:focus-visible{outline:2px solid var(--tool-green); outline-offset:2px;}
+
+  .tool-panel{
+    margin-top:14px; background:var(--card); border:1px solid var(--line);
+    border-radius:10px; padding:28px 30px; min-height:120px;
+  }
+  .tool-panel h3{margin:0 0 8px; font-family:var(--display); font-size:20px;}
+  .tool-panel p{margin:0; color:var(--ink-soft); font-size:15px; max-width:600px;}
+  .tool-panel .tag{
+    display:inline-block; font-family:var(--mono); font-size:11px; color:var(--tool-green-deep);
+    background:#E3F0EA; padding:3px 8px; border-radius:3px; margin-top:14px;
+  }
+
+  /* ===== SECTIONS ===== */
+  section{padding:60px 0; border-top:1px solid var(--line);}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:34px;}
+  .section-num{font-family:var(--mono); font-size:12px; color:var(--amber);}
+  h2{font-family:var(--display); font-size:26px; margin:0;}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:50px;}
+  @media (max-width:720px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--ink-soft); font-size:15.5px; margin:0 0 14px;}
+  .fact-list{list-style:none; margin:0; padding:0; font-family:var(--mono); font-size:13px;}
+  .fact-list li{
+    display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px dashed var(--line);
+  }
+  .fact-list li span:first-child{color:var(--ink-soft);}
+
+  /* education */
+  .edu-card{
+    background:var(--card); border:1px solid var(--line); border-left:4px solid var(--tool-green);
+    border-radius:6px; padding:22px 26px;
+  }
+  .edu-card h3{margin:0 0 4px; font-family:var(--display); font-size:19px;}
+  .edu-meta{font-family:var(--mono); font-size:12.5px; color:var(--ink-soft);}
+  .status-chip{
+    display:inline-block; margin-top:12px; font-family:var(--mono); font-size:11.5px;
+    background:#FCEFDC; color:#8A5A15; padding:4px 10px; border-radius:3px;
+  }
+
+  /* projects */
+  .proj-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;}
+  @media (max-width:760px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--card); border:1px solid var(--line); border-radius:8px; padding:22px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .proj-status{font-family:var(--mono); font-size:10.5px; letter-spacing:0.5px; text-transform:uppercase;}
+  .proj-status.live{color:var(--tool-green-deep);}
+  .proj-status.progress{color:var(--amber);}
+  .proj-card h3{margin:0; font-family:var(--display); font-size:17px;}
+  .proj-card p{margin:0; font-size:13.5px; color:var(--ink-soft); flex-grow:1;}
+  .proj-bar{height:4px; background:var(--paper-2); border-radius:2px; overflow:hidden;}
+  .proj-bar i{display:block; height:100%; background:var(--tool-green);}
+
+  /* contact */
+  .contact-wrap{
+    background:var(--ink); color:var(--paper); border-radius:12px; padding:44px 40px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; align-items:center;
+  }
+  .contact-wrap h2{color:var(--paper);}
+  .contact-links{display:flex; flex-direction:column; gap:8px; font-family:var(--mono); font-size:14px;}
+  .contact-links a{text-decoration:none; color:var(--paper); opacity:0.85; transition:opacity .15s;}
+  .contact-links a:hover{opacity:1; color:#8fe3c2;}
+
+  footer{
+    text-align:center; padding:28px; font-family:var(--mono); font-size:11.5px; color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">ABHI<span>.SINGH</span></div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#toolbox">Toolbox</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero fade-up">
+    <div class="eyebrow">BCA Fresher · Gurugram, India</div>
+    <h1>Hands trained on <em>five different tools</em>,<br>ready for one real job.</h1>
+    <p class="lede">I'm Abhi — a BCA graduate who builds simple web pages, organizes data in Excel, edits video, and puts together polished decks. No single specialty yet; a solid, fast-learning generalist base instead.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#toolbox">See what I can do</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <section class="toolbar-section" id="toolbox" style="border-top:none;">
+    <div class="toolbar-label">// click a tool to see what I do with it</div>
+    <div class="dock" role="tablist" aria-label="Skills toolbar">
+      <button class="tool-tab active" data-tool="html" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24"><path d="M4 3l1.5 17L12 22l6.5-2L20 3H4z"/><path d="M8 8h8l-.4 4.5H9l.2 2.2 2.8.9 2.8-.9.2-2"/></svg>
+        <span>HTML</span>
+      </button>
+      <button class="tool-tab" data-tool="excel" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg>
+        <span>Excel</span>
+      </button>
+      <button class="tool-tab" data-tool="word" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg>
+        <span>Word</span>
+      </button>
+      <button class="tool-tab" data-tool="ppt" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>PowerPoint</span>
+      </button>
+      <button class="tool-tab" data-tool="video" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="1"/><path d="M16 9l6-3v12l-6-3z"/></svg>
+        <span>Video Edit</span>
+      </button>
+      <button class="tool-tab" data-tool="sql" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+        <span>SQL</span>
+      </button>
+    </div>
+
+    <div class="tool-panel" id="panel">
+      <!-- filled by JS -->
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head"><span class="section-num">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I finished my BCA final-year exams a month early and I'm currently waiting on results — using the gap to sharpen my practical skills instead of sitting idle. I like the kind of work where a task has a clear before-and-after: a messy spreadsheet made clean, raw footage turned into a reel, a blank page turned into a working site.</p>
+        <p>I don't have a specialization yet, and I'd rather be upfront about that than oversell it. What I do have is a working base across the tools most entry-level office and content roles actually run on, and the habit of learning the next one quickly.</p>
+      </div>
+      <ul class="fact-list">
+        <li><span>Location</span><span>Gurugram, Haryana</span></li>
+        <li><span>Status</span><span>Fresher, result awaited</span></li>
+        <li><span>Open to</span><span>Entry-level roles</span></li>
+        <li><span>Languages</span><span>Hindi, English</span></li>
+        <li><span>Learning now</span><span>CSS, JavaScript, SQL</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head"><span class="section-num">02</span><h2>Education</h2></div>
+    <div class="edu-card">
+      <h3>Bachelor of Computer Applications (BCA)</h3>
+      <div class="edu-meta">DPG Degree College · 2023 – 2026 · CGPA 6.3</div>
+      <span class="status-chip">Final exams complete · result awaited</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head"><span class="section-num">03</span><h2>Projects</h2></div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <span class="proj-status live">● live</span>
+        <h3>This portfolio site</h3>
+        <p>Built with plain HTML, CSS, and a bit of JavaScript for the interactive toolbar above.</p>
+        <div class="proj-bar"><i style="width:100%"></i></div>
+      </div>
+      <div class="proj-card">
+        <span class="proj-status progress">◐ in progress</span>
+        <h3>Excel budget dashboard</h3>
+        <p>A monthly expense tracker with formulas and a summary chart — coming soon.</p>
+        <div class="proj-bar"><i style="width:35%"></i></div>
+      </div>
+      <div class="proj-card">
+        <span class="proj-status progress">◐ in progress</span>
+        <h3>Short-form reel edit</h3>
+        <p>A 30–60 second promo-style video edit with transitions and text overlays.</p>
+        <div class="proj-bar"><i style="width:20%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head"><span class="section-num">04</span><h2 style="color:var(--ink)">Contact</h2></div>
+    <div class="contact-wrap">
+      <div>
+        <div style="font-family:var(--mono); font-size:12px; opacity:0.6; margin-bottom:8px;">READY WHEN YOU ARE</div>
+        <div style="font-family:var(--display); font-size:24px;">Let's talk about the role.</div>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:Abhisingh129110@gmail.com">Abhisingh129110@gmail.com</a>
+        <a href="tel:8375966059">+91 83759 66059</a>
+        <a href="#">Gurugram, Haryana</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>© 2026 Abhi Singh — built by hand, tab by tab.</footer>
+
+<script>
+  const tools = {
+    html: {
+      title: "HTML",
+      text: "Working knowledge of HTML structure and semantics — I can build a clean, working page from scratch, like the one you're looking at right now.",
+      tag: "used to build this site"
+    },
+    excel: {
+      title: "Microsoft Excel",
+      text: "Comfortable with formulas, data entry, and organizing raw data into readable sheets and basic dashboards.",
+      tag: "core office skill"
+    },
+    word: {
+      title: "Microsoft Word",
+      text: "Formatting documents, reports, and letters cleanly — headings, tables, styles, the works.",
+      tag: "documentation & reports"
+    },
+    ppt: {
+      title: "Microsoft PowerPoint",
+      text: "Building structured, visually clear presentations and pitch decks for study projects and mock business proposals.",
+      tag: "presentation design"
+    },
+    video: {
+      title: "Video Editing",
+      text: "Basic editing — trimming, transitions, text overlays, and exporting content ready for social platforms.",
+      tag: "content & creative"
+    },
+    sql: {
+      title: "SQL",
+      text: "Currently learning — working through queries and database basics as the next skill to add to this toolbox.",
+      tag: "learning now"
+    }
+  };
+
+  const tabs = document.querySelectorAll('.tool-tab');
+  const panel = document.getElementById('panel');
+
+  function renderTool(key){
+    const t = tools[key];
+    panel.innerHTML = `<h3>${t.title}</h3><p>${t.text}</p><span class="tag">${t.tag}</span>`;
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected','false'); });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      renderTool(tab.dataset.tool);
+    });
+  });
+
+  renderTool('html');
+</script>
+
+</body>
+</html>
